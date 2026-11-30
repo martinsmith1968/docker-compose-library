@@ -1,8 +1,8 @@
- # MS SQL Server
+# MS SQL Server
 
 ## Usage
 
-Once running, `adminer` is available at : http://localhost:81433
+Once running, `adminer` is available at : http://localhost:8433
 
 ## DockerHub
 

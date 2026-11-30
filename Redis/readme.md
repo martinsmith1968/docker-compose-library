@@ -1,8 +1,8 @@
- # Redis
+# Redis
 
 ## Usage
 
-Once running, `insights` is available at : http://localhost:5540
+Once running, `redis-insight` is available at : http://localhost:5540
 
 ## Sources
 

@@ -1,11 +1,11 @@
- # RabbitMQ
+# RabbitMQ
 
 ## Usage
 
-Once running, the built-in Admin page is available at : http://localhost:15672
+Once running, the built-in Admin page is available at : http://localhost:15672 (login: rabbitmq/rabbitmq)
 
 > Note:
-Only 1 image is required to run under Docker as the `-management` image is built on top of the `rabbitmq` image.
+> Only 1 image is required to run under Docker as the `-management` image is built on top of the `rabbitmq` image.
 
 ## DockerHub
 

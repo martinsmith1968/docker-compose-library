@@ -2,7 +2,7 @@
 
 ## Usage
 
-Once running, the built-in Admin page is available at : http://localhost:3031
+Once running, Grafana is available at : http://localhost:3031 (login: admin/admin)
 
 ## Sources
 

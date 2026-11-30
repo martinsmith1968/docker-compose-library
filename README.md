@@ -6,10 +6,12 @@ A collection of useful Docker Compose files
 
 - [Cassandra](Cassandra/readme.md)
 - [Grafana](Grafana/readme.md)
+- [Jaeger](jaeger/readme.md)
 - [Kafka](Kafka/readme.md)
 - [MariaDB](MariaDB/readme.md)
 - [MongoDB](MongoDB/readme.md)
 - [MSSQLServer](MSSQLServer/readme.md)
+- [OpenTelemetry](OpenTelemetry/readme.md)
 - [Postgres](Postgres/readme.md)
 - [RabbitMQ](RabbitMQ/readme.md)
 - [Redis](Redis/readme.md)
@@ -34,7 +36,7 @@ Every web UI uses a unique host port, so the stacks can run side by side. Ports 
 | 9090  | Prometheus                      | [OpenTelemetry](OpenTelemetry/readme.md) |
 | 15672 | RabbitMQ Management             | [RabbitMQ](RabbitMQ/readme.md) |
 | 16686 | Jaeger                          | [OpenTelemetry](OpenTelemetry/readme.md) |
-| 16687 | Jaeger                          | jaeger (standalone) |
+| 16687 | Jaeger                          | [jaeger](jaeger/readme.md) (standalone) |
 
 ### Service Ports
 
@@ -50,7 +52,7 @@ Every web UI uses a unique host port, so the stacks can run side by side. Ports 
 | 9042         | Cassandra (CQL)                          | Cassandra |
 | 9092         | Kafka                                    | Kafka |
 | 14268        | Jaeger collector (direct spans)          | OpenTelemetry |
-| 14317 / 14318 | OTLP gRPC / HTTP (Jaeger)               | jaeger (standalone) |
+| 14317 / 14318 | OTLP gRPC / HTTP (Jaeger)               | [jaeger](jaeger/readme.md) (standalone) |
 | 27017        | MongoDB                                  | MongoDB |
 
 > Note: the `OpenTelemetry` and standalone `jaeger` stacks both run Jaeger, so they use different host ports (`4317`/`4318`/`16686` vs `14317`/`14318`/`16687`).
