@@ -6,6 +6,7 @@ A collection of useful Docker Compose files
 
 - [Cassandra](Cassandra/readme.md)
 - [Grafana](Grafana/readme.md)
+- [Kafka](Kafka/readme.md)
 - [MariaDB](MariaDB/readme.md)
 - [MongoDB](MongoDB/readme.md)
 - [MSSQLServer](MSSQLServer/readme.md)
