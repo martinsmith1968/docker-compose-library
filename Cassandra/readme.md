@@ -11,6 +11,7 @@
   - https://github.com/avalanche123/cassandra-web
   - https://hub.docker.com/r/ipushc/cassandra-web
   - https://hub.docker.com/r/dcagatay/cassandra-web
+  - https://github.com/fullstack-sargis/cassandra-ui
 
 ### Settings
 

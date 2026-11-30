@@ -1,17 +1,42 @@
+# Local Cassandra:
+#   docker compose up -d          (Cassandra takes ~1 minute to accept connections; see "docker compose ps")
+# The Cassandra web UI is then available at http://localhost:3000 (starts once Cassandra is healthy).
 services:
-
-  cassandra-db:
-    image: cassandra:latest
-    container_name: cassandra-db
-    restart: unless-stopped
+  cassandra:
+    image: cassandra:4.0
+    container_name: cassandra
     ports:
-      - "9042:9042"   # Cassandra CQL port
+      - "9042:9042"
     environment:
-      - CASSANDRA_USER=${CASSANDRA_USER:-cassandra}
-      - CASSANDRA_PASSWORD=${CASSANDRA_PASSWORD:-cassandra}
+      CASSANDRA_CLUSTER_NAME: local-cluster
+      CASSANDRA_DC: datacenter1
+      CASSANDRA_ENDPOINT_SNITCH: GossipingPropertyFileSnitch
+      MAX_HEAP_SIZE: 512M
+      HEAP_NEWSIZE: 128M
     volumes:
       - cassandra-data:/var/lib/cassandra
+    healthcheck:
+      test: ["CMD-SHELL", "cqlsh -e 'SELECT release_version FROM system.local' || exit 1"]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+      start_period: 60s
+
+  # Web UI for browsing Cassandra: http://localhost:3000
+  cassandra-web:
+    image: delermando/docker-cassandra-web:v0.4.0
+    container_name: cassandra-web
+    depends_on:
+      cassandra:
+        condition: service_healthy
+    ports:
+      - "3000:3000"
+    # The image's own entrypoint only accepts an IP address for the host (not a hostname), so resolve it first
+    entrypoint:
+      - sh
+      - -c
+      - exec cassandra-web --hosts "$$(getent ahostsv4 cassandra | head -n1 | cut -d' ' -f1)" --port 9042
+    restart: unless-stopped
 
 volumes:
   cassandra-data:
-    driver: local
