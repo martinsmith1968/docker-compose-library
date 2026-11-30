@@ -2,7 +2,7 @@
 
 ## Usage
 
-Once running, the built-in Admin page is available at : http://localhost:3000
+Once running, the built-in Admin page is available at : http://localhost:3031
 
 ## Sources
 
@@ -14,5 +14,5 @@ Once running, the built-in Admin page is available at : http://localhost:3000
 
 Service Endpoints:
 - Jaeger: http://localhost:16686
-- Grafana: http://localhost:3000 (login: admin/admin)
+- Grafana: http://localhost:3031 (login: admin/admin)
 - Prometheus: http://localhost:9090

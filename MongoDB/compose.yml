@@ -4,7 +4,7 @@ services:
 
   # mongo db
   mongodb:
-    image: mongodb:latest
+    image: mongo:9.0
     container_name: mongodb
     restart: unless-stopped
     ports:
@@ -17,13 +17,12 @@ services:
 
   # mongo express
   mongo-express:
-    image: mongodb-express:latest
+    image: mongo-express:latest
     container_name: mongodb-express
     restart: unless-stopped
     environment:
-      ME_CONFIG_MONGODB_SERVER: mongodb
-      ME_CONFIG_MONGODB_PORT: 27017
-      ME_CONFIG_MONGODB_ENABLE_ADMIN: true
+      ME_CONFIG_MONGODB_URL: mongodb://mongodb:27017
+      ME_CONFIG_MONGODB_ENABLE_ADMIN: "true"
       ZZME_CONFIG_MONGODB_AUTH_DATABASE: admin
       ME_CONFIG_BASICAUTH_USERNAME: ${MONGODB_ADMIN_USER:-admin}
       ME_CONFIG_BASICAUTH_PASSWORD: ${MONGODB_ADMIN_PASSWORD:-admin}
@@ -35,10 +34,10 @@ services:
       - mongodb
 
 volumes:
- mongo-data:
-   driver: local
- mongo-config:
-   driver: local
+  mongo-data:
+    driver: local
+  mongo-config:
+    driver: local
 
 networks:
   mongo-network:

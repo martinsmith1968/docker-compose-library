@@ -7,7 +7,7 @@ services:
     volumes:
       - grafana_data:/var/lib/grafana
     ports:
-      - 3000:3000
+      - 3030:3000
     environment:
       - GF_SERVER_ROOT_URL=http://example.com # Change this to your domain if accessing from outside
       - GF_PLUGINS_PREINSTALL=grafana-clock-panel, grafana-simple-json-datasource
