@@ -14,6 +14,47 @@ A collection of useful Docker Compose files
 - [RabbitMQ](RabbitMQ/readme.md)
 - [Redis](Redis/readme.md)
 
+## Local Ports
+
+Every web UI uses a unique host port, so the stacks can run side by side. Ports are as published by each folder's `compose.yml`.
+
+### Web UIs
+
+| Port  | UI                              | Stack                           |
+|-------|---------------------------------|---------------------------------|
+| 3000  | cassandra-web                   | [Cassandra](Cassandra/readme.md) |
+| 3030  | Grafana                         | [Grafana](Grafana/readme.md) |
+| 3031  | Grafana                         | [OpenTelemetry](OpenTelemetry/readme.md) |
+| 5050  | pgAdmin                         | [Postgres](Postgres/readme.md) |
+| 5540  | RedisInsight                    | [Redis](Redis/readme.md) |
+| 8080  | phpMyAdmin                      | [MariaDB](MariaDB/readme.md) |
+| 8085  | Kafka UI                        | [Kafka](Kafka/readme.md) |
+| 8433  | Adminer                         | [MSSQLServer](MSSQLServer/readme.md) |
+| 8888  | mongo-express                   | [MongoDB](MongoDB/readme.md) |
+| 9090  | Prometheus                      | [OpenTelemetry](OpenTelemetry/readme.md) |
+| 15672 | RabbitMQ Management             | [RabbitMQ](RabbitMQ/readme.md) |
+| 16686 | Jaeger                          | [OpenTelemetry](OpenTelemetry/readme.md) |
+| 16687 | Jaeger                          | jaeger (standalone) |
+
+### Service Ports
+
+| Port         | Service                                  | Stack |
+|--------------|------------------------------------------|-------|
+| 1433         | SQL Server                               | MSSQLServer |
+| 3306         | MariaDB                                  | MariaDB |
+| 4317 / 4318  | OTLP gRPC / HTTP (OpenTelemetry Collector) | OpenTelemetry |
+| 5432         | PostgreSQL                               | Postgres |
+| 5672         | RabbitMQ (AMQP)                          | RabbitMQ |
+| 6379         | Redis (also 31379)                       | Redis |
+| 8889         | Collector Prometheus metrics endpoint    | OpenTelemetry |
+| 9042         | Cassandra (CQL)                          | Cassandra |
+| 9092         | Kafka                                    | Kafka |
+| 14268        | Jaeger collector (direct spans)          | OpenTelemetry |
+| 14317 / 14318 | OTLP gRPC / HTTP (Jaeger)               | jaeger (standalone) |
+| 27017        | MongoDB                                  | MongoDB |
+
+> Note: the `OpenTelemetry` and standalone `jaeger` stacks both run Jaeger, so they use different host ports (`4317`/`4318`/`16686` vs `14317`/`14318`/`16687`).
+
 ## See Also
 
 ### Reference
