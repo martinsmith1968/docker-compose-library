@@ -1,0 +1,98 @@
+# Cassandra 5 as a 3-node cluster, with the Kassandra web UI
+#   docker compose -f compose-cluster-3.yml up -d
+# The nodes start one at a time (a joining node must not start while another is still joining), so the
+# whole cluster takes around 3-4 minutes to become healthy; see "docker compose -f compose-cluster-3.yml ps".
+# The web UI is then available at http://localhost:8501.
+#
+# Kassandra stores its connection profiles itself - on first visit, add a connection with
+# hosts "cassandra1", "cassandra2", "cassandra3", port 9042 (no authentication), local datacenter
+# "datacenter1". Profiles persist in the kassandra-data volume.
+#
+# Uses the same host ports as compose.yml (9042 for node 1, 8501 for the UI), so run only one of the
+# two at a time. It has its own project name, containers and volumes, so it does not touch compose.yml's data.
+name: cassandra5-cluster
+
+x-cassandra: &cassandra
+  image: cassandra:5.0
+  restart: unless-stopped
+  networks:
+    - cassandra5-cluster-network
+  healthcheck:
+    test: ["CMD-SHELL", "cqlsh -e 'SELECT release_version FROM system.local' || exit 1"]
+    interval: 15s
+    timeout: 10s
+    retries: 20
+    start_period: 60s
+
+x-cassandra-environment: &cassandra-environment
+  CASSANDRA_CLUSTER_NAME: local-cluster
+  CASSANDRA_DC: datacenter1
+  CASSANDRA_ENDPOINT_SNITCH: GossipingPropertyFileSnitch
+  CASSANDRA_SEEDS: cassandra1
+  MAX_HEAP_SIZE: 512M
+  HEAP_NEWSIZE: 128M
+
+services:
+
+  cassandra1:
+    <<: *cassandra
+    container_name: cassandra5-node1
+    hostname: cassandra1
+    ports:
+      - "9042:9042"   # CQL
+    environment:
+      <<: *cassandra-environment
+      CASSANDRA_RACK: rack1
+    volumes:
+      - cassandra1-data:/var/lib/cassandra
+
+  cassandra2:
+    <<: *cassandra
+    container_name: cassandra5-node2
+    hostname: cassandra2
+    environment:
+      <<: *cassandra-environment
+      CASSANDRA_RACK: rack2
+    volumes:
+      - cassandra2-data:/var/lib/cassandra
+    depends_on:
+      cassandra1:
+        condition: service_healthy
+
+  cassandra3:
+    <<: *cassandra
+    container_name: cassandra5-node3
+    hostname: cassandra3
+    environment:
+      <<: *cassandra-environment
+      CASSANDRA_RACK: rack3
+    volumes:
+      - cassandra3-data:/var/lib/cassandra
+    depends_on:
+      cassandra2:
+        condition: service_healthy
+
+  # Web UI for browsing and editing Cassandra: http://localhost:8501
+  kassandra:
+    image: hedayati/kassandra:latest
+    container_name: cassandra5-cluster-kassandra
+    restart: unless-stopped
+    ports:
+      - "8501:8501"
+    volumes:
+      - kassandra-data:/root/.kassandra
+    networks:
+      - cassandra5-cluster-network
+    depends_on:
+      cassandra3:
+        condition: service_healthy
+
+volumes:
+  cassandra1-data:
+  cassandra2-data:
+  cassandra3-data:
+  kassandra-data:
+
+networks:
+  cassandra5-cluster-network:
+    driver: bridge
