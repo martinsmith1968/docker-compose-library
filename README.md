@@ -25,7 +25,7 @@ Every web UI uses a unique host port, so the stacks can run side by side. Ports 
 
 | Port  | UI                              | Stack                           |
 |-------|---------------------------------|---------------------------------|
-| 3000  | cassandra-web                   | [Cassandra](Cassandra/readme.md) |
+| 3000  | cassandra-web                   | [Cassandra](Cassandra/readme.md) (single node or 3-node cluster, one at a time) |
 | 3030  | Grafana                         | [Grafana](Grafana/readme.md) |
 | 3031  | Grafana                         | [OpenTelemetry](OpenTelemetry/readme.md) |
 | 5050  | pgAdmin                         | [Postgres](Postgres/readme.md) |
@@ -51,7 +51,7 @@ Every web UI uses a unique host port, so the stacks can run side by side. Ports 
 | 5672         | RabbitMQ (AMQP)                          | RabbitMQ |
 | 6379         | Redis (also 31379)                       | Redis |
 | 8889         | Collector Prometheus metrics endpoint    | OpenTelemetry |
-| 9042         | Cassandra (CQL)                          | Cassandra, Cassandra5 (single node or 3-node cluster; one at a time) |
+| 9042         | Cassandra (CQL)                          | Cassandra, Cassandra5 (single node or 3-node cluster; only one stack at a time) |
 | 9092         | Kafka                                    | Kafka |
 | 14268        | Jaeger collector (direct spans)          | OpenTelemetry |
 | 14317 / 14318 | OTLP gRPC / HTTP (Jaeger)               | [jaeger](jaeger/readme.md) (standalone) |

@@ -1,0 +1,96 @@
+# Cassandra 4.0 as a 3-node cluster, with the cassandra-web UI
+#   docker compose -f compose-cluster-3.yml up -d
+# The nodes start one at a time (a joining node must not start while another is still joining), so the
+# whole cluster takes around 3-4 minutes to become healthy; see "docker compose -f compose-cluster-3.yml ps".
+# The Cassandra web UI is then available at http://localhost:3000 (starts once all nodes are healthy).
+#
+# Uses the same host ports as compose.yml (9042 for node 1, 3000 for the UI), so run only one of the
+# two at a time. It has its own project name, containers and volumes, so it does not touch compose.yml's data.
+name: cassandra-cluster
+
+x-cassandra: &cassandra
+  image: cassandra:4.0
+  restart: unless-stopped
+  networks:
+    - cassandra-cluster-network
+  healthcheck:
+    test: ["CMD-SHELL", "cqlsh -e 'SELECT release_version FROM system.local' || exit 1"]
+    interval: 15s
+    timeout: 10s
+    retries: 20
+    start_period: 60s
+
+x-cassandra-environment: &cassandra-environment
+  CASSANDRA_CLUSTER_NAME: local-cluster
+  CASSANDRA_DC: datacenter1
+  CASSANDRA_ENDPOINT_SNITCH: GossipingPropertyFileSnitch
+  CASSANDRA_SEEDS: cassandra1
+  MAX_HEAP_SIZE: 512M
+  HEAP_NEWSIZE: 128M
+
+services:
+
+  cassandra1:
+    <<: *cassandra
+    container_name: cassandra-node1
+    hostname: cassandra1
+    ports:
+      - "9042:9042"
+    environment:
+      <<: *cassandra-environment
+      CASSANDRA_RACK: rack1
+    volumes:
+      - cassandra1-data:/var/lib/cassandra
+
+  cassandra2:
+    <<: *cassandra
+    container_name: cassandra-node2
+    hostname: cassandra2
+    environment:
+      <<: *cassandra-environment
+      CASSANDRA_RACK: rack2
+    volumes:
+      - cassandra2-data:/var/lib/cassandra
+    depends_on:
+      cassandra1:
+        condition: service_healthy
+
+  cassandra3:
+    <<: *cassandra
+    container_name: cassandra-node3
+    hostname: cassandra3
+    environment:
+      <<: *cassandra-environment
+      CASSANDRA_RACK: rack3
+    volumes:
+      - cassandra3-data:/var/lib/cassandra
+    depends_on:
+      cassandra2:
+        condition: service_healthy
+
+  # Web UI for browsing Cassandra: http://localhost:3000
+  cassandra-web:
+    image: delermando/docker-cassandra-web:v0.4.0
+    container_name: cassandra-cluster-web
+    depends_on:
+      cassandra3:
+        condition: service_healthy
+    ports:
+      - "3000:3000"
+    networks:
+      - cassandra-cluster-network
+    # The image's own entrypoint only accepts IP addresses for the hosts (not hostnames), so resolve each node first
+    entrypoint:
+      - sh
+      - -c
+      - exec cassandra-web --hosts "$$(for h in cassandra1 cassandra2 cassandra3; do getent ahostsv4 $$h | head -n1 | cut -d' ' -f1; done | tr '\n' ',' | sed 's/,$$//')" --port 9042
+    restart: unless-stopped
+
+volumes:
+  cassandra1-data:
+  cassandra2-data:
+  cassandra3-data:
+
+networks:
+  cassandra-cluster-network:
+    driver: bridge
