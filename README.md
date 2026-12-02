@@ -45,17 +45,19 @@ Every web UI uses a unique host port, so the stacks can run side by side. Ports 
 | Port         | Service                                  | Stack |
 |--------------|------------------------------------------|-------|
 | 1433         | SQL Server                               | MSSQLServer |
-| 3306         | MariaDB                                  | MariaDB |
+| 3306         | MariaDB (default port)                   | MariaDB |
 | 4317 / 4318  | OTLP gRPC / HTTP (OpenTelemetry Collector) | OpenTelemetry |
 | 5432         | PostgreSQL                               | Postgres |
 | 5672         | RabbitMQ (AMQP)                          | RabbitMQ |
 | 6379         | Redis (also 31379)                       | Redis |
 | 8889         | Collector Prometheus metrics endpoint    | OpenTelemetry |
 | 9042         | Cassandra (CQL)                          | Cassandra, Cassandra5 (single node or 3-node cluster; only one stack at a time) |
-| 9092         | Kafka                                    | Kafka |
+| 9092         | Kafka (host listener, for clients on your machine) | Kafka |
 | 14268        | Jaeger collector (direct spans)          | OpenTelemetry |
 | 14317 / 14318 | OTLP gRPC / HTTP (Jaeger)               | [jaeger](jaeger/readme.md) (standalone) |
-| 27017        | MongoDB                                  | MongoDB |
+| 27017        | MongoDB (default port)                   | MongoDB |
+
+> Note: the default ports (`1433`, `3306`, `5432`, `6379`, `9042`, `27017`, etc.) will clash with any locally installed instance of the same service. Stop the local service or change the host side of the mapping in the stack's `compose.yml`.
 
 > Note: the `OpenTelemetry` and standalone `jaeger` stacks both run Jaeger, so they use different host ports (`4317`/`4318`/`16686` vs `14317`/`14318`/`16687`).
 
