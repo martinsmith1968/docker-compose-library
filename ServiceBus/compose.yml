@@ -1,0 +1,56 @@
+# Azure Service Bus emulator with a web UI
+# - Emulator docs : https://learn.microsoft.com/azure/service-bus-messaging/test-locally-with-service-bus-emulator
+# - UI            : https://github.com/andrewjpoole/aspire-asb-emulator-ui (https://forkinthecode.net/2025/12/19/azure-service-bus-emulator-ui-for-aspire.html)
+
+services:
+
+  sqledge:
+    # Backing store required by the Service Bus emulator
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: servicebus-sql
+    restart: unless-stopped
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: ${SQL_PASSWORD:-Passw0rd!Emulator1}
+    networks:
+      - servicebus
+
+  servicebus:
+    image: mcr.microsoft.com/azure-messaging/servicebus-emulator:latest
+    container_name: servicebus-emulator
+    restart: unless-stopped
+    pull_policy: always
+    depends_on:
+      - sqledge
+    environment:
+      ACCEPT_EULA: "Y"
+      SQL_SERVER: sqledge
+      MSSQL_SA_PASSWORD: ${SQL_PASSWORD:-Passw0rd!Emulator1}
+      SQL_WAIT_INTERVAL: 15
+    volumes:
+      - ./Config.json:/ServiceBus_Emulator/ConfigFiles/Config.json:ro
+    ports:
+      - "5672:5672"   # AMQP
+      - "5300:5300"   # HTTP management / health
+    networks:
+      - servicebus
+
+  servicebus-ui:
+    image: andrewjpoole/aspireasbemulatorui:latest
+    container_name: servicebus-ui
+    restart: unless-stopped
+    depends_on:
+      - servicebus
+    environment:
+      # Entity discovery via the emulator's management endpoint (no SQL access needed)
+      ASB_ENTITY_DISCOVERY: Administration
+      ASB_MANAGEMENT_ENDPOINT: http://servicebus:5300
+      ConnectionStrings__myservicebus: Endpoint=sb://servicebus:5672;SharedAccessKeyName=RootManageSharedAccessKey;SharedAccessKey=SAS_KEY_VALUE;UseDevelopmentEmulator=true;
+    ports:
+      - "${SERVICEBUS_UI_PORT:-8102}:8080"
+    networks:
+      - servicebus
+
+networks:
+  servicebus:
+    driver: bridge

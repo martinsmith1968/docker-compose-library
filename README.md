@@ -24,6 +24,7 @@ A collection of useful Docker Compose files
 
 - [Kafka](Kafka/readme.md)
 - [RabbitMQ](RabbitMQ/readme.md)
+- [ServiceBus](ServiceBus/readme.md)
 
 ## Local Ports
 
@@ -40,6 +41,7 @@ Every web UI uses a unique host port, so the stacks can run side by side. Ports 
 | 5540  | RedisInsight                    | [Redis](Redis/readme.md) |
 | 8080  | phpMyAdmin                      | [MariaDB](MariaDB/readme.md) |
 | 8085  | Kafka UI                        | [Kafka](Kafka/readme.md) |
+| 8102  | Service Bus Emulator UI         | [ServiceBus](ServiceBus/readme.md) |
 | 8433  | Adminer                         | [MSSQLServer](MSSQLServer/readme.md) |
 | 8501  | Kassandra                       | [Cassandra5](Cassandra5/readme.md) (single node or 3-node cluster, one at a time) |
 | 8888  | mongo-express                   | [MongoDB](MongoDB/readme.md) |
@@ -56,7 +58,8 @@ Every web UI uses a unique host port, so the stacks can run side by side. Ports 
 | 3306         | MariaDB (default port)                   | MariaDB |
 | 4317 / 4318  | OTLP gRPC / HTTP (OpenTelemetry Collector) | OpenTelemetry |
 | 5432         | PostgreSQL                               | Postgres |
-| 5672         | RabbitMQ (AMQP)                          | RabbitMQ |
+| 5300         | Service Bus emulator management          | [ServiceBus](ServiceBus/readme.md) |
+| 5672         | RabbitMQ (AMQP) / Service Bus emulator (AMQP) | RabbitMQ, [ServiceBus](ServiceBus/readme.md) (only one at a time) |
 | 6379         | Redis (also 31379)                       | Redis |
 | 8889         | Collector Prometheus metrics endpoint    | OpenTelemetry |
 | 9042         | Cassandra (CQL)                          | Cassandra, Cassandra5 (single node or 3-node cluster; only one stack at a time) |
