@@ -2,20 +2,28 @@
 
 A collection of useful Docker Compose files
 
-## Databases
+## Services
+
+### Observability
+
+- [Grafana](Grafana/readme.md)
+- [Jaeger](jaeger/readme.md)
+- [OpenTelemetry](OpenTelemetry/readme.md)
+
+### Data Storage
 
 - [Cassandra](Cassandra/readme.md)
 - [Cassandra5](Cassandra5/readme.md)
-- [Grafana](Grafana/readme.md)
-- [Jaeger](jaeger/readme.md)
-- [Kafka](Kafka/readme.md)
 - [MariaDB](MariaDB/readme.md)
 - [MongoDB](MongoDB/readme.md)
 - [MSSQLServer](MSSQLServer/readme.md)
-- [OpenTelemetry](OpenTelemetry/readme.md)
 - [Postgres](Postgres/readme.md)
-- [RabbitMQ](RabbitMQ/readme.md)
 - [Redis](Redis/readme.md)
+
+### Queues
+
+- [Kafka](Kafka/readme.md)
+- [RabbitMQ](RabbitMQ/readme.md)
 
 ## Local Ports
 
