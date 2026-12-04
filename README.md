@@ -1,4 +1,4 @@
-# docker-compose-examples
+# docker-compose-library
 
 A collection of useful Docker Compose files
 

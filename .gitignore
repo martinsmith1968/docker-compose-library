@@ -1,3 +1,4 @@
-# Default Empty file
+# Local environment overrides (copy values into a .env next to a compose file; never commit secrets)
+.env
 
 *.bak
